@@ -10,6 +10,10 @@ public class MovementController : MonoBehaviour
     private Vector2 moveInput;
     private float verticalVelocity;
 
+    // Blocks walking and turning while still applying gravity. Held input is kept, so movement
+    // resumes naturally when this is cleared.
+    public bool MovementLocked { get; set; }
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -29,6 +33,9 @@ public class MovementController : MonoBehaviour
 
     private Vector3 GetCameraRelativeDirection()
     {
+        if (MovementLocked)
+            return Vector3.zero;
+
         if (moveInput.sqrMagnitude < 0.0001f || CameraOrbit.Instance == null)
             return Vector3.zero;
 

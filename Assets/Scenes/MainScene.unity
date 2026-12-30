@@ -5398,7 +5398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30b4c2fd8c8d38543a7bd1018a1e71f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  luck: 9
+  luck: 1
   baseCatchStrength: 20
   baseRarityStrength: 5
 --- !u!114 &1047523026

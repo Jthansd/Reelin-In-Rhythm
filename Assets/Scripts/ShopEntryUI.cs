@@ -11,6 +11,7 @@ public class ShopEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private string boundDescription;
     private Action onPurchase;
+    private bool isHovered = false;
 
     public event Action<string, Vector2> OnHoverEnter;
     public event Action OnHoverExit;
@@ -31,11 +32,26 @@ public class ShopEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        isHovered = true;
         OnHoverEnter?.Invoke(boundDescription, eventData.position);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        EndHover();
+    }
+
+    // Unity never sends OnPointerExit to an entry that is hidden or destroyed under the cursor
+    // (leaving the shop, switching tabs, refreshing after a purchase), so end the hover here too.
+    private void OnDisable()
+    {
+        EndHover();
+    }
+
+    private void EndHover()
+    {
+        if (!isHovered) return;
+        isHovered = false;
         OnHoverExit?.Invoke();
     }
 

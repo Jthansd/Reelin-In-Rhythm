@@ -41,11 +41,29 @@ public class FishingController : MonoBehaviour
     [SerializeField] private ControlToggler controlToggler;
     [SerializeField] private NoteHitManager noteHitManager;
 
-    public FishingState CurrentState { get; private set; } = FishingState.Idle;
+    private MovementController playerMovement;
+    private FishingState currentState = FishingState.Idle;
+
+    public FishingState CurrentState
+    {
+        get => currentState;
+        private set
+        {
+            currentState = value;
+
+            // The player stands still for the whole encounter, from the hook until the reel ends.
+            playerMovement.MovementLocked = value == FishingState.Hooked || value == FishingState.Reeling;
+        }
+    }
 
     // Fired when a fishing encounter ends, either way. bool = was the fish caught.
     public event Action<bool> OnFishingEncounterEnded;
     public event Action<CaughtFish> OnFishCaught;
+
+    private void Awake()
+    {
+        playerMovement = fisherman.GetComponent<MovementController>();
+    }
 
     private void Update()
     {
